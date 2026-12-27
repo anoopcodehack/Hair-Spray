@@ -4,6 +4,7 @@ import { Search, ArrowUpRight, Scissors, ChevronDown, ChevronUp, Layers, User, M
 import { SERVICES_LIST, SALON_INFO } from '../data/salonData';
 import { ServiceCategory, ServiceItem } from '../types';
 import { useBooking } from '../context/BookingContext';
+import { useLanguage } from '../context/LanguageContext';
 import { AudienceFilter, isServiceForAudience, getAudienceBadge, getServiceAudience } from '../utils/serviceAudience';
 
 const INITIAL_ITEMS = 6;
@@ -11,6 +12,7 @@ const BATCH_SIZE = 6;
 
 export const ServicesSection: React.FC = () => {
   const { openBooking } = useBooking();
+  const { t } = useLanguage();
   const [audience, setAudience] = useState<AudienceFilter>('all');
   const [selectedCategory, setSelectedCategory] = useState<ServiceCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -114,14 +116,14 @@ export const ServicesSection: React.FC = () => {
           <div>
             <div className="font-sans text-xs uppercase tracking-widest text-[#9E6868] mb-3 flex items-center gap-2 font-bold">
               <span className="w-2 h-2 rounded-full bg-[#9E6868] animate-pulse" />
-              <span>Signature Treatment Menu</span>
+              <span>{t.services.eyebrow}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-zinc-950 max-w-2xl leading-[1.1]">
-              Engineered Formulations & Salon Artistry
+              {t.services.heading}
             </h2>
           </div>
           <p className="text-sm text-zinc-600 max-w-md font-normal leading-relaxed">
-            From world-class Keratin Cysteine smoothing to clinical skin therapies and grand bridal artistry — explore our transparent, fixed-price unisex catalog.
+            {t.services.subtitle}
           </p>
         </motion.div>
 
@@ -135,7 +137,7 @@ export const ServicesSection: React.FC = () => {
         >
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
             <span className="text-xs font-sans uppercase tracking-wider text-zinc-400 font-semibold px-2 hidden sm:inline-block">
-              Filter by:
+              {t.services.filterBy}
             </span>
             <button
               type="button"
@@ -155,7 +157,7 @@ export const ServicesSection: React.FC = () => {
                 />
               )}
               <Layers className="w-3.5 h-3.5 relative z-10" />
-              <span className="relative z-10">All Services</span>
+              <span className="relative z-10">{t.services.allServices}</span>
               <span className={`relative z-10 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 audience === 'all' ? 'bg-white/20 text-white' : 'bg-zinc-100 text-zinc-600'
               }`}>
@@ -181,7 +183,7 @@ export const ServicesSection: React.FC = () => {
                 />
               )}
               <User className="w-3.5 h-3.5 relative z-10" />
-              <span className="relative z-10">Women & Girls</span>
+              <span className="relative z-10">{t.services.womenGirls}</span>
               <span className={`relative z-10 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 audience === 'women' ? 'bg-white/20 text-white' : 'bg-zinc-100 text-zinc-600'
               }`}>
@@ -207,7 +209,7 @@ export const ServicesSection: React.FC = () => {
                 />
               )}
               <Scissors className="w-3.5 h-3.5 relative z-10" />
-              <span className="relative z-10">Men & Boys</span>
+              <span className="relative z-10">{t.services.menBoys}</span>
               <span className={`relative z-10 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 audience === 'men' ? 'bg-white/20 text-white' : 'bg-zinc-100 text-zinc-600'
               }`}>
@@ -219,9 +221,9 @@ export const ServicesSection: React.FC = () => {
           <div className="flex items-center gap-2 text-xs font-sans text-zinc-500 font-medium px-2">
             <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 shrink-0" />
             <span>
-              {audience === 'women' && 'Showing all treatments tailored for Women & Girls'}
-              {audience === 'men' && 'Showing all treatments tailored for Men & Boys'}
-              {audience === 'all' && `Complete Unisex Salon Catalog (${SERVICES_LIST.length} Services)`}
+              {audience === 'women' && t.services.showingWomen}
+              {audience === 'men' && t.services.showingMen}
+              {audience === 'all' && `${t.services.showingAllPrefix} (${SERVICES_LIST.length} ${t.services.servicesWord})`}
             </span>
           </div>
         </motion.div>
@@ -267,7 +269,7 @@ export const ServicesSection: React.FC = () => {
             <input
               id="services-search-input"
               type="text"
-              placeholder="Search Keratin, Facials, Waxing..."
+              placeholder={t.services.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               className="w-full pl-9 pr-4 py-2.5 text-xs rounded-full bg-white border border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none transition-colors shadow-xs"
@@ -295,7 +297,7 @@ export const ServicesSection: React.FC = () => {
                 {/* Popular / Featured Badge */}
                 {service.popular && (
                   <div className="absolute top-4 right-4 z-20 px-3 py-1 rounded-full bg-[#9E6868] text-white text-[11px] font-sans font-medium shadow-sm flex items-center gap-1">
-                    <span>Featured</span>
+                    <span>{t.services.featured}</span>
                   </div>
                 )}
 
@@ -411,7 +413,7 @@ export const ServicesSection: React.FC = () => {
                         onClick={() => openBooking(service)}
                         className="px-3.5 py-1.5 rounded-full bg-zinc-900 hover:bg-black text-white text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1 transition-all cursor-pointer shadow-xs group/btn"
                       >
-                        <span>Book</span>
+                        <span>{t.services.book}</span>
                         <ArrowUpRight className="w-3 h-3 text-zinc-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                       </motion.button>
                     </div>
@@ -430,8 +432,8 @@ export const ServicesSection: React.FC = () => {
               <span className="text-xs font-sans font-medium text-zinc-600 flex items-center gap-2">
                 <Layers className="w-3.5 h-3.5 text-[#9E6868]" />
                 <span>
-                  Showing <strong className="text-zinc-950 font-semibold">{visibleServices.length}</strong> of{' '}
-                  <strong className="text-zinc-950 font-semibold">{filteredServices.length}</strong> treatments
+                  {t.services.showing} <strong className="text-zinc-950 font-semibold">{visibleServices.length}</strong> {t.services.of}{' '}
+                  <strong className="text-zinc-950 font-semibold">{filteredServices.length}</strong> {t.services.treatments}
                   {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
                 </span>
               </span>
@@ -452,7 +454,7 @@ export const ServicesSection: React.FC = () => {
                   onClick={handleLoadMore}
                   className="px-7 py-3 rounded-full bg-zinc-900 hover:bg-black text-white text-xs font-sans uppercase tracking-wider font-semibold flex items-center gap-2 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-md"
                 >
-                  <span>View More Services</span>
+                  <span>{t.services.viewMore}</span>
                   <span className="px-2 py-0.5 rounded-full bg-white/20 text-[10px]">
                     +{nextBatchCount}
                   </span>
@@ -466,7 +468,7 @@ export const ServicesSection: React.FC = () => {
                   onClick={handleShowAll}
                   className="px-5 py-3 rounded-full border border-zinc-200 hover:border-zinc-300 text-zinc-700 hover:text-zinc-950 text-xs font-sans uppercase tracking-wider transition-all hover:scale-105 cursor-pointer bg-white shadow-2xs font-semibold"
                 >
-                  View All ({filteredServices.length})
+                  {t.services.viewAll} ({filteredServices.length})
                 </button>
               )}
 
@@ -476,7 +478,7 @@ export const ServicesSection: React.FC = () => {
                   onClick={handleShowLess}
                   className="px-5 py-3 rounded-full border border-zinc-200 hover:border-zinc-300 text-zinc-700 hover:text-zinc-950 text-xs font-sans uppercase tracking-wider flex items-center gap-1.5 transition-all hover:scale-105 cursor-pointer bg-white shadow-2xs font-semibold"
                 >
-                  <span>Show Less</span>
+                  <span>{t.services.showLess}</span>
                   <ChevronUp className="w-4 h-4" />
                 </button>
               )}

@@ -1,19 +1,9 @@
 import React from 'react';
-
-const MARQUEE_ITEMS = [
-  'Keratin & Cysteine Therapy',
-  'HD Bridal Make Up',
-  'O3+ Clinical Facials',
-  'Nanoplastia Smoothing',
-  'Garra Rufa Fish Spa',
-  'Precision Haircuts',
-  'RICA Waxing & De-Tan',
-  'Luxury Manicure & Pedicure',
-  'Est. 2017 · Kavoor, Mangalore'
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export const HighlightsMarquee: React.FC = () => {
-  const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  const { t } = useLanguage();
+  const repeated = [...t.marquee, ...t.marquee];
 
   return (
     <section

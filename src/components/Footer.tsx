@@ -2,10 +2,12 @@ import React from 'react';
 import { Phone, MapPin, ArrowUp, ShieldCheck, Star, RotateCcw, Instagram } from 'lucide-react';
 import { SALON_INFO, SERVICES_LIST } from '../data/salonData';
 import { useBooking } from '../context/BookingContext';
+import { useLanguage } from '../context/LanguageContext';
 import { SalonLogo } from './SalonLogo';
 
 export const Footer: React.FC = () => {
   const { openBooking } = useBooking();
+  const { t } = useLanguage();
 
   const scrollToTop = () => {
     const lenisInstance = (window as unknown as { __lenis?: { scrollTo: (target: number | HTMLElement | string, options?: { duration?: number }) => void } }).__lenis;
@@ -17,16 +19,16 @@ export const Footer: React.FC = () => {
   };
 
   const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'About Us', href: '#about' },
-    { label: 'Salon Menu', href: '#services' },
-    { label: '4-Step Process', href: '#how-we-work' },
-    { label: 'Master Stylists', href: '#stylists' },
-    { label: 'VIP Memberships', href: '#pricing' },
-    { label: 'Client Reviews', href: '#reviews' },
-    { label: 'Gallery Portfolio', href: '#gallery' },
-    { label: 'FAQ', href: '#faq' },
-    { label: 'Contact & Map', href: '#contact' },
+    { label: t.nav.home, href: '#home' },
+    { label: t.nav.about, href: '#about' },
+    { label: t.nav.services, href: '#services' },
+    { label: t.nav.process, href: '#how-we-work' },
+    { label: t.nav.stylists, href: '#stylists' },
+    { label: t.nav.pricing, href: '#pricing' },
+    { label: t.nav.reviews, href: '#reviews' },
+    { label: t.nav.gallery, href: '#gallery' },
+    { label: t.nav.faq, href: '#faq' },
+    { label: t.nav.contact, href: '#contact' },
   ];
 
   return (
@@ -43,19 +45,19 @@ export const Footer: React.FC = () => {
                   Hair Spray
                 </span>
                 <p className="text-[10px] tracking-widest uppercase font-sans text-[#D1A8A8] font-bold">
-                  Unisex Salon & Academy · Kavoor
+                  {t.footer.subtitle}
                 </p>
               </div>
             </a>
 
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6 max-w-sm font-normal">
-              Kavoor’s flagship unisex salon for precision cuts, Keratin & Nanoplastia, bridal & groom packages, clinical O+3 facials, and grooming mastery since 2017.
+              {t.footer.description}
             </p>
 
             <div className="flex items-center gap-2 font-sans text-xs">
               <div className="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-200 flex items-center gap-1.5 font-medium">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#D1A8A8]" />
-                <span>9 Years (Est. 2017)</span>
+                <span>{t.footer.yearsBadge}</span>
               </div>
               <div className="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-100 font-semibold flex items-center gap-1.5">
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -67,7 +69,7 @@ export const Footer: React.FC = () => {
           {/* Col 2: Quick Links */}
           <div className="lg:col-span-3">
             <h4 className="text-xs font-sans uppercase tracking-widest text-zinc-500 mb-5 font-bold">
-              Navigation
+              {t.footer.navigation}
             </h4>
             <ul className="grid grid-cols-2 gap-2.5 text-xs font-sans">
               {navLinks.map((link, idx) => (
@@ -86,7 +88,7 @@ export const Footer: React.FC = () => {
           {/* Col 3: Signature Treatments */}
           <div className="lg:col-span-2">
             <h4 className="text-xs font-sans uppercase tracking-widest text-zinc-500 mb-5 font-bold">
-              Signature Menu
+              {t.footer.signatureMenu}
             </h4>
             <ul className="space-y-2.5 text-xs font-sans">
               <li>
@@ -135,7 +137,7 @@ export const Footer: React.FC = () => {
           {/* Col 4: Contact & Hours */}
           <div className="lg:col-span-3">
             <h4 className="text-xs font-sans uppercase tracking-widest text-zinc-500 mb-5 font-bold">
-              Salon & Hours
+              {t.footer.salonAndHours}
             </h4>
             <div className="space-y-3 text-xs text-zinc-400 font-sans">
               <p className="flex items-start gap-2">
@@ -161,7 +163,7 @@ export const Footer: React.FC = () => {
               </p>
               <div className="pt-3 border-t border-zinc-800 mt-3">
                 <p className="font-bold text-zinc-200 mb-1">
-                  Operating Hours:
+                  {t.footer.operatingHours}
                 </p>
                 <p className="text-zinc-400">Mon: 9:00am–8:00pm</p>
                 <p className="text-zinc-400">Tue: 10:00am–8:00pm</p>
@@ -174,7 +176,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-zinc-500">
           <p>
-            © 2017–{new Date().getFullYear()} Hair Spray Unisex Salon · Kavoor, Mangalore. All rights reserved.
+            © 2017–{new Date().getFullYear()} {t.footer.rights}
           </p>
 
           <div className="flex items-center gap-4">
@@ -187,7 +189,7 @@ export const Footer: React.FC = () => {
               title="Replay intro animation"
             >
               <RotateCcw className="w-3.5 h-3.5 text-zinc-400" />
-              <span>Replay Intro Animation</span>
+              <span>{t.footer.replayIntro}</span>
             </button>
 
             <button

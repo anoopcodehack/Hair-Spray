@@ -3,11 +3,13 @@ import { motion } from 'motion/react';
 import { Calendar, ArrowUpRight, UserCheck } from 'lucide-react';
 import { STYLISTS_LIST } from '../data/salonData';
 import { useBooking } from '../context/BookingContext';
+import { useLanguage } from '../context/LanguageContext';
 import { Stylist } from '../types';
 import { TiltCard } from './MotionPrimitives';
 
 export const Stylists: React.FC = () => {
   const { openBooking } = useBooking();
+  const { t } = useLanguage();
 
   const handleBookWithStylist = (stylist: Stylist) => {
     openBooking(null, stylist);
@@ -27,19 +29,19 @@ export const Stylists: React.FC = () => {
           <div>
             <div className="font-sans text-xs uppercase tracking-widest text-[#9E6868] mb-3 flex items-center gap-2 font-bold">
               <span className="w-2 h-2 rounded-full bg-[#9E6868] animate-pulse" />
-              <span>Certified Master Artisans</span>
+              <span>{t.stylists.eyebrow}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-zinc-950 max-w-2xl leading-[1.1]">
-              Meet Our Stylists & Therapists
+              {t.stylists.heading}
             </h2>
           </div>
           <div className="flex flex-col sm:items-end gap-2">
             <p className="text-sm text-zinc-600 max-w-md font-normal leading-relaxed sm:text-right">
-              Certified specialists with years of hands-on expertise in precision cutting, texture rejuvenation, and restorative skincare.
+              {t.stylists.subtitle}
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-xs text-zinc-700 font-medium shadow-2xs">
               <UserCheck className="w-3.5 h-3.5 text-[#9E6868]" />
-              <span>6 Specialists Available for Direct Booking</span>
+              <span>{t.stylists.badge}</span>
             </div>
           </div>
         </motion.div>
@@ -73,7 +75,7 @@ export const Stylists: React.FC = () => {
                 <div className="absolute top-4 right-4">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-white/40 text-[10px] font-sans font-semibold text-zinc-900 shadow-xs">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Available
+                    {t.stylists.available}
                   </span>
                 </div>
               </div>
@@ -104,7 +106,7 @@ export const Stylists: React.FC = () => {
                     className="flex w-full items-center justify-center gap-2 rounded-full bg-zinc-900 py-3 px-4 text-xs font-semibold uppercase tracking-wider text-white transition-all hover:bg-black hover:shadow-md cursor-pointer"
                   >
                     <Calendar className="w-3.5 h-3.5" />
-                    <span>Book with {stylist.name}</span>
+                    <span>{t.stylists.bookWith} {stylist.name}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-0.5 opacity-70 group-hover:opacity-100" />
                   </motion.button>
                 </div>

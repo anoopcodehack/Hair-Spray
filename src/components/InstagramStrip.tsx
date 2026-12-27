@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Instagram, ArrowUpRight } from 'lucide-react';
 import { SALON_INFO, hair7, hair8, hair9, hair2 } from '../data/salonData';
+import { useLanguage } from '../context/LanguageContext';
 
 const SHOWCASE_POSTS = [
   {
@@ -31,6 +32,7 @@ const SHOWCASE_POSTS = [
 ];
 
 export const InstagramStrip: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <section
       id="instagram"
@@ -50,7 +52,7 @@ export const InstagramStrip: React.FC = () => {
               <span>{SALON_INFO.instagramHandle}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-serif font-bold tracking-tight text-zinc-950 leading-[1.12]">
-              Latest Looks & Studio Reels on Instagram
+              {t.instagram.heading}
             </h2>
           </div>
 
@@ -63,7 +65,7 @@ export const InstagramStrip: React.FC = () => {
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#833AB4] via-[#C13584] to-[#E1306C] hover:brightness-105 text-white text-xs font-sans font-semibold shadow-sm transition-all self-start md:self-auto whitespace-nowrap"
           >
             <Instagram className="w-4 h-4" />
-            <span>Follow {SALON_INFO.instagramHandle}</span>
+            <span>{t.instagram.followPrefix} {SALON_INFO.instagramHandle}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </motion.a>
         </motion.div>

@@ -11,8 +11,10 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
+import { useLanguage } from '../context/LanguageContext';
 
 export const ContactSection: React.FC = () => {
+  const { t } = useLanguage();
   const [formSent, setFormSent] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -44,14 +46,14 @@ export const ContactSection: React.FC = () => {
           <div>
             <div className="font-sans text-xs uppercase tracking-widest text-[#9E6868] mb-3 flex items-center gap-2 font-bold">
               <span className="w-2 h-2 rounded-full bg-[#9E6868] animate-pulse" />
-              <span>Find & Inquire</span>
+              <span>{t.contact.eyebrow}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-zinc-950 max-w-2xl leading-[1.1]">
-              Salon Location & Direct Channels
+              {t.contact.heading}
             </h2>
           </div>
           <p className="text-sm text-zinc-600 max-w-md font-normal leading-relaxed">
-            Conveniently situated adjacent to Union Bank at Kavoor Junction with dedicated parking, climate-controlled comfort, and hospitable staff.
+            {t.contact.subtitle}
           </p>
         </motion.div>
 
@@ -68,7 +70,7 @@ export const ContactSection: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-8 flex-wrap gap-2">
                   <h3 className="text-2xl font-serif font-bold text-zinc-950">
-                    Salon Headquarters
+                    {t.contact.cardTitle}
                   </h3>
                   <a
                     href={SALON_INFO.justdialUrl}
@@ -89,7 +91,7 @@ export const ContactSection: React.FC = () => {
                     </div>
                     <div>
                       <p className="uppercase text-zinc-400 tracking-wider text-[10px] mb-0.5 font-bold">
-                        Address & Landmark
+                        {t.contact.addressLabel}
                       </p>
                       <p className="text-sm text-zinc-950 font-sans font-medium">
                         {SALON_INFO.address}
@@ -107,7 +109,7 @@ export const ContactSection: React.FC = () => {
                     </div>
                     <div>
                       <p className="uppercase text-zinc-400 tracking-wider text-[10px] mb-0.5 font-bold">
-                        Direct Reservation Line
+                        {t.contact.phoneLabel}
                       </p>
                       <a
                         href={`tel:${SALON_INFO.phoneClean}`}
@@ -116,7 +118,7 @@ export const ContactSection: React.FC = () => {
                         {SALON_INFO.phone}
                       </a>
                       <p className="text-[11px] text-zinc-400 mt-0.5">
-                        Tap to initiate direct call
+                        {t.contact.tapToCall}
                       </p>
                     </div>
                   </div>
@@ -128,13 +130,13 @@ export const ContactSection: React.FC = () => {
                     </div>
                     <div>
                       <p className="uppercase text-zinc-400 tracking-wider text-[10px] mb-0.5 font-bold">
-                        Operating Hours
+                        {t.contact.hoursLabel}
                       </p>
                       <p className="text-xs text-zinc-700 font-medium">
-                        Mon: 9am–8pm · Tue: 10am–8pm · Wed–Sun: 9am–8pm
+                        {t.contact.hoursText}
                       </p>
                       <span className="inline-block text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold mt-1.5">
-                        Open 7 Days a Week
+                        {t.contact.open7Days}
                       </span>
                     </div>
                   </div>
@@ -142,7 +144,7 @@ export const ContactSection: React.FC = () => {
                   {/* Payment Modes */}
                   <div className="pt-2 border-t border-zinc-100">
                     <p className="uppercase text-zinc-400 tracking-wider text-[10px] mb-2 font-bold">
-                      Payment Accepted
+                      {t.contact.paymentLabel}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {SALON_INFO.paymentModes.map((mode, i) => (
@@ -170,7 +172,7 @@ export const ContactSection: React.FC = () => {
                     className="w-full py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    <span>WhatsApp Desk</span>
+                    <span>{t.contact.whatsappDesk}</span>
                   </motion.a>
 
                   <motion.a
@@ -180,7 +182,7 @@ export const ContactSection: React.FC = () => {
                     className="w-full py-3.5 rounded-full bg-zinc-900 text-white hover:bg-black font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
                   >
                     <Phone className="w-4 h-4" />
-                    <span>Direct Call</span>
+                    <span>{t.contact.directCall}</span>
                   </motion.a>
                 </div>
 
@@ -194,7 +196,7 @@ export const ContactSection: React.FC = () => {
                   aria-label="Follow Hair Spray Unisex Salon on Instagram"
                 >
                   <Instagram className="w-4 h-4 shrink-0" />
-                  <span>Follow on Instagram</span>
+                  <span>{t.contact.followInstagram}</span>
                   <span className="text-white/85 font-medium hidden sm:inline">
                     · {SALON_INFO.instagramHandle}
                   </span>
@@ -240,7 +242,7 @@ export const ContactSection: React.FC = () => {
               <div className="mt-5 px-2 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans">
                 <div className="text-center sm:text-left">
                   <p className="text-xs font-serif font-bold text-zinc-950">
-                    Direct Accessibility from Airport Road & Bejai
+                    {t.contact.mapTitle}
                   </p>
                   <p className="text-[11px] text-zinc-500 mt-0.5">
                     Kavoor, Mangalore, Karnataka 575015
@@ -256,7 +258,7 @@ export const ContactSection: React.FC = () => {
                   className="px-5 py-2.5 rounded-full bg-zinc-900 text-white hover:bg-black text-xs font-semibold flex items-center gap-2 transition-all whitespace-nowrap shadow-xs cursor-pointer"
                 >
                   <Navigation className="w-3.5 h-3.5" />
-                  <span>Get Driving Directions</span>
+                  <span>{t.contact.directionsBtn}</span>
                 </motion.a>
               </div>
             </div>

@@ -4,6 +4,7 @@ import { Check, Award, Star, ArrowUpRight, Scissors, User, Layers, ChevronDown, 
 import { MEMBERSHIP_PLANS, SERVICES_LIST, SALON_COMBOS, SALON_INFO } from '../data/salonData';
 import { ServiceCategory } from '../types';
 import { useBooking } from '../context/BookingContext';
+import { useLanguage } from '../context/LanguageContext';
 import { AudienceFilter, isServiceForAudience, getAudienceBadge } from '../utils/serviceAudience';
 import { TiltCard } from './MotionPrimitives';
 
@@ -12,6 +13,7 @@ const BATCH_SIZE = 6;
 
 export const PricingMembership: React.FC = () => {
   const { openBooking } = useBooking();
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'combos' | 'membership' | 'single'>('combos');
   const [audience, setAudience] = useState<AudienceFilter>('all');
   const [selectedCategory, setSelectedCategory] = useState<ServiceCategory>('All');
@@ -82,14 +84,14 @@ export const PricingMembership: React.FC = () => {
           <div>
             <div className="font-sans text-xs uppercase tracking-widest text-[#9E6868] mb-3 flex items-center gap-2 font-bold">
               <span className="w-2 h-2 rounded-full bg-[#9E6868] animate-pulse" />
-              <span>Transparent Rates & Privilege</span>
+              <span>{t.pricing.eyebrow}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-zinc-950 max-w-2xl leading-[1.1]">
-              VIP Memberships & Individual Services Pricing
+              {t.pricing.heading}
             </h2>
           </div>
           <p className="text-sm text-zinc-600 max-w-md font-normal leading-relaxed">
-            Choose single transparent services or join our exclusive VIP Memberships to receive dedicated appointments and up to 40% privilege savings.
+            {t.pricing.subtitle}
           </p>
         </motion.div>
 
@@ -98,9 +100,9 @@ export const PricingMembership: React.FC = () => {
           <div className="inline-flex p-1 rounded-full bg-zinc-200/70 border border-zinc-300 shadow-inner">
             {(
               [
-                { id: 'combos', label: 'Trending Combos' },
-                { id: 'membership', label: 'VIP Membership Plans' },
-                { id: 'single', label: 'Individual Services Menu' }
+                { id: 'combos', label: t.pricing.tabCombos },
+                { id: 'membership', label: t.pricing.tabMembership },
+                { id: 'single', label: t.pricing.tabSingle }
               ] as const
             ).map((tab) => {
               const isSelected = activeTab === tab.id;
@@ -166,12 +168,12 @@ export const PricingMembership: React.FC = () => {
                         </span>
                         {isPopular && (
                           <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-zinc-900 text-white font-sans">
-                            Most Booked
+                            {t.pricing.mostBooked}
                           </span>
                         )}
                       </div>
                       <span className="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                        Save ₹{combo.savings}
+                        {t.pricing.save} ₹{combo.savings}
                       </span>
                     </div>
 
@@ -202,7 +204,7 @@ export const PricingMembership: React.FC = () => {
                     {/* Inclusions List */}
                     <div className="space-y-2.5 mb-8">
                       <p className="text-[10px] uppercase font-sans tracking-wider text-zinc-400 font-bold">
-                        Package Inclusions:
+                        {t.pricing.inclusions}
                       </p>
                       {combo.inclusions.map((item, iIdx) => (
                         <div key={iIdx} className="flex items-start gap-2.5 text-xs text-zinc-700">
@@ -222,7 +224,7 @@ export const PricingMembership: React.FC = () => {
                       onClick={() => openBooking(null, null)}
                       className="flex-1 py-3 px-4 rounded-full bg-zinc-900 hover:bg-black text-white text-xs font-sans uppercase tracking-wider font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs"
                     >
-                      <span>Book Combo</span>
+                      <span>{t.pricing.bookCombo}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </motion.button>
                     <a
@@ -270,7 +272,7 @@ export const PricingMembership: React.FC = () => {
                   {isPopular && (
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-zinc-900 text-white text-[11px] font-sans font-semibold shadow-md flex items-center gap-1.5 animate-bounce-subtle">
                       <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                      <span>Most Popular VIP</span>
+                      <span>{t.pricing.mostPopularVip}</span>
                     </div>
                   )}
 
@@ -308,7 +310,7 @@ export const PricingMembership: React.FC = () => {
                     {/* Features Checklist */}
                     <div className="space-y-3.5 mb-10">
                       <p className="text-xs font-sans uppercase tracking-wider text-zinc-400 font-semibold">
-                        Included Privileges:
+                        {t.pricing.includedPrivileges}
                       </p>
                       {plan.features.map((feature, fIdx) => (
                         <div key={fIdx} className="flex items-start gap-3">
@@ -335,7 +337,7 @@ export const PricingMembership: React.FC = () => {
                         : 'border border-zinc-300 text-zinc-800 hover:bg-zinc-100 font-semibold'
                     }`}
                   >
-                    <span>Join {plan.name}</span>
+                    <span>{t.pricing.join} {plan.name}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </motion.button>
                   </TiltCard>

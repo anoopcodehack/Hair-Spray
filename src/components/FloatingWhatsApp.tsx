@@ -2,12 +2,14 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
+import { useLanguage } from '../context/LanguageContext';
 
 /**
  * Floating WhatsApp quick-chat button for desktop viewports.
  * Hidden on mobile where MobileBookingBar already provides quick WhatsApp access.
  */
 export const FloatingWhatsApp: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <motion.a
       id="desktop-floating-whatsapp"
@@ -27,7 +29,7 @@ export const FloatingWhatsApp: React.FC = () => {
         <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
       </span>
       <MessageCircle className="w-4 h-4 shrink-0" />
-      <span>WhatsApp Desk</span>
+      <span>{t.contact.whatsappDesk}</span>
     </motion.a>
   );
 };

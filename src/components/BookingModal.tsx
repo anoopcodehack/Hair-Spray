@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useBooking } from '../context/BookingContext';
+import { useLanguage } from '../context/LanguageContext';
 import { SERVICES_LIST, STYLISTS_LIST, SALON_INFO } from '../data/salonData';
 import { AudienceFilter, isServiceForAudience, getAudienceBadge } from '../utils/serviceAudience';
 import { SalonLogo } from './SalonLogo';
@@ -32,6 +33,7 @@ export const BookingModal: React.FC = () => {
     setSelectedDate,
     addBooking,
   } = useBooking();
+  const { t } = useLanguage();
 
   const [bookingAudience, setBookingAudience] = useState<AudienceFilter>('all');
   const [customerName, setCustomerName] = useState('');
@@ -347,13 +349,13 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
               <div className="flex-1 min-w-0">
                 <div className="font-sans text-xs uppercase tracking-widest text-emerald-700 mb-0.5 font-bold flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                  <span>Direct WhatsApp & Call Booking</span>
+                  <span>{t.booking.badge}</span>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-950">
-                  Book Your Appointment
+                  {t.booking.title}
                 </h3>
                 <p className="text-xs text-zinc-500 mt-0.5 font-sans font-medium">
-                  Kavoor, Mangalore · No advance payment needed · Chat or call directly to confirm
+                  {t.booking.subtitle}
                 </p>
               </div>
             </div>
@@ -362,7 +364,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="text-xs font-sans uppercase tracking-wider text-zinc-700 font-semibold">
-                  1. Select Treatment ({filteredServicesList.length} options)
+                  {t.booking.step1} ({filteredServicesList.length})
                 </label>
 
                 {/* Audience filter tabs */}
@@ -430,7 +432,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
             {/* Step 2: Preferred Stylist (Optional) */}
             <div>
               <label className="block text-xs font-sans uppercase tracking-wider text-zinc-700 mb-2 font-semibold">
-                2. Preferred Specialist (Optional)
+                {t.booking.step2}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <button
@@ -442,8 +444,8 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
                       : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300 hover:text-zinc-950'
                   }`}
                 >
-                  <p className={`font-serif font-semibold text-xs ${selectedStylist === null ? 'text-white' : 'text-zinc-950'}`}>Any Expert</p>
-                  <p className={`text-[10px] font-sans font-medium ${selectedStylist === null ? 'text-white/70' : 'text-zinc-400'}`}>Next available</p>
+                  <p className={`font-serif font-semibold text-xs ${selectedStylist === null ? 'text-white' : 'text-zinc-950'}`}>{t.booking.anyExpert}</p>
+                  <p className={`text-[10px] font-sans font-medium ${selectedStylist === null ? 'text-white/70' : 'text-zinc-400'}`}>{t.booking.nextAvailable}</p>
                 </button>
 
                 {STYLISTS_LIST.map((stylist) => (
@@ -472,7 +474,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="text-xs font-sans uppercase tracking-wider text-zinc-700 font-semibold">
-                  3. Select Date
+                  {t.booking.step3}
                 </label>
                 <span className="text-xs font-sans text-emerald-800 font-bold">
                   {selectedDate}
@@ -506,7 +508,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
             {/* Step 4: Guest Details */}
             <div className="space-y-3 pt-2 border-t border-zinc-200">
               <label className="block text-xs font-sans uppercase tracking-wider text-zinc-700 font-semibold">
-                4. Guest Details
+                {t.booking.step4}
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -516,7 +518,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
                     type="text"
                     required
                     id="booking-name-input"
-                    placeholder="Full Name *"
+                    placeholder={t.booking.namePlaceholder}
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-950 placeholder:text-zinc-400 text-xs focus:border-zinc-900 focus:bg-white focus:outline-none"
@@ -529,7 +531,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
                     type="tel"
                     required
                     id="booking-phone-input"
-                    placeholder="Phone / WhatsApp Number *"
+                    placeholder={t.booking.phonePlaceholder}
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-950 placeholder:text-zinc-400 text-xs focus:border-zinc-900 focus:bg-white focus:outline-none"
@@ -541,7 +543,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
               <div className="relative">
                 <input
                   type="text"
-                  placeholder="Special requests or questions (optional)"
+                  placeholder={t.booking.notesPlaceholder}
                   value={customerNotes}
                   onChange={(e) => setCustomerNotes(e.target.value)}
                   className="w-full px-4 py-2 rounded-xl bg-zinc-50 border border-zinc-300 text-zinc-950 placeholder:text-zinc-400 text-xs focus:outline-none focus:border-zinc-900 focus:bg-white"
@@ -554,7 +556,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
                   <Tag className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
-                    placeholder="Promo code (FIRSTGLAM)"
+                    placeholder={t.booking.promoPlaceholder}
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value)}
                     disabled={promoApplied}
@@ -570,10 +572,10 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
                   {promoApplied ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Applied</span>
+                      <span>{t.booking.applied}</span>
                     </>
                   ) : (
-                    <span>Apply</span>
+                    <span>{t.booking.apply}</span>
                   )}
                 </button>
               </div>
@@ -600,7 +602,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
             <div className="pt-4 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <span className="text-[10px] font-sans uppercase text-zinc-500 font-semibold block">
-                  Estimated at Salon
+                  {t.booking.estimatedLabel}
                 </span>
                 <div className="flex items-baseline gap-1.5">
                   <span className="text-2xl font-serif font-bold text-zinc-950">
@@ -622,7 +624,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
                   title="Call reception directly"
                 >
                   <Phone className="w-3.5 h-3.5 text-emerald-700" />
-                  <span>Call Us</span>
+                  <span>{t.booking.callUs}</span>
                 </a>
 
                 {/* Primary WhatsApp Booking Button */}
@@ -632,7 +634,7 @@ _Hello Hair Spray Salon! Please confirm my booking at your Kavoor branch._`;
                   className="flex-1 sm:flex-none px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-sans text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-md"
                 >
                   <MessageSquare className="w-3.5 h-3.5 fill-white" />
-                  <span>Send via WhatsApp</span>
+                  <span>{t.booking.sendWa}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

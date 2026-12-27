@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
 import { ThemeProvider } from './context/ThemeContext';
 import { BookingProvider } from './context/BookingContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { LoaderSequence } from './components/LoaderSequence';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -73,6 +74,7 @@ export default function App() {
   }, []);
 
   return (
+    <LanguageProvider>
     <ThemeProvider>
       <BookingProvider>
         {/* Page Load Sequence Animation (Skippable, once per session) */}
@@ -140,5 +142,6 @@ export default function App() {
         </div>
       </BookingProvider>
     </ThemeProvider>
+    </LanguageProvider>
   );
 }

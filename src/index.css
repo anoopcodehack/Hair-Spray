@@ -32,6 +32,36 @@
     font-family: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
   }
 
+  html[lang="kn"] body,
+  html[lang="kn"] h1,
+  html[lang="kn"] h2,
+  html[lang="kn"] h3,
+  html[lang="kn"] .font-serif,
+  html[lang="kn"] .font-sans {
+    font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  html[lang="kn"] h1,
+  html[lang="kn"] h2,
+  html[lang="kn"] h3 {
+    line-height: 1.28;
+  }
+
+  html[lang="hi"] body,
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] .font-serif,
+  html[lang="hi"] .font-sans {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3 {
+    line-height: 1.26;
+  }
+
   .font-syne {
     font-family: 'Syne', sans-serif;
   }

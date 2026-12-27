@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, MessageCircleQuestion } from 'lucide-react';
 import { FAQS_LIST, SALON_INFO } from '../data/salonData';
+import { useLanguage } from '../context/LanguageContext';
 
 export const FAQSection: React.FC = () => {
+  const { t } = useLanguage();
   const [openId, setOpenId] = useState<string | null>(FAQS_LIST[0].id);
 
   const toggleFAQ = (id: string) => {
@@ -24,14 +26,14 @@ export const FAQSection: React.FC = () => {
           <div>
             <div className="font-sans text-xs uppercase tracking-widest text-[#9E6868] mb-3 flex items-center gap-2 font-bold">
               <span className="w-2 h-2 rounded-full bg-[#9E6868] animate-pulse" />
-              <span>Inquiries & Clarifications</span>
+              <span>{t.faq.eyebrow}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-zinc-950 leading-[1.1]">
-              Frequently Addressed Inquiries
+              {t.faq.heading}
             </h2>
           </div>
           <p className="text-sm text-zinc-600 max-w-sm font-normal leading-relaxed">
-            Direct guidance regarding our texturizing therapies, bridal regimes, hygiene standards, and appointments.
+            {t.faq.subtitle}
           </p>
         </motion.div>
 
@@ -60,7 +62,7 @@ export const FAQSection: React.FC = () => {
                       <MessageCircleQuestion className="w-4 h-4" />
                     </span>
                     <span className="text-base font-serif font-bold text-zinc-950">
-                      {faq.question}
+                      {t.faq.items[faq.id]?.q || faq.question}
                     </span>
                   </div>
 
@@ -83,7 +85,7 @@ export const FAQSection: React.FC = () => {
                       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <div className="px-6 pb-6 pt-1 border-t border-zinc-100 text-xs sm:text-sm text-zinc-600 font-normal leading-relaxed">
-                        {faq.answer}
+                        {t.faq.items[faq.id]?.a || faq.answer}
                       </div>
                     </motion.div>
                   )}
@@ -97,10 +99,10 @@ export const FAQSection: React.FC = () => {
         <div className="mt-12 p-8 rounded-[24px] bg-white border border-zinc-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6 font-sans">
           <div className="text-center sm:text-left">
             <h4 className="text-base font-serif font-bold text-zinc-950 mb-1">
-              Require a personalized hair or bridal consultation?
+              {t.faq.consultTitle}
             </h4>
             <p className="text-xs text-zinc-500 font-sans font-normal">
-              Our styling consultants are available on WhatsApp or direct cellular line.
+              {t.faq.consultSub}
             </p>
           </div>
           <a
@@ -109,7 +111,7 @@ export const FAQSection: React.FC = () => {
             rel="noopener noreferrer"
             className="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-2 shadow-xs hover:scale-105 transition-all whitespace-nowrap cursor-pointer"
           >
-            <span>Ask on WhatsApp</span>
+            <span>{t.faq.askWa}</span>
           </a>
         </div>
       </div>

@@ -2,43 +2,17 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { CalendarCheck, MessageSquare, Scissors, Award, Check } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export const HowWeWork: React.FC = () => {
   const { openBooking } = useBooking();
+  const { t } = useLanguage();
 
   const steps = [
-    {
-      stepNumber: '01',
-      title: 'Book Online',
-      subtitle: 'Pick Treatment & Date',
-      description: 'Select your preferred treatment, master stylist, and convenient date with instant WhatsApp confirmation.',
-      icon: CalendarCheck,
-      highlight: 'Instant Confirmation'
-    },
-    {
-      stepNumber: '02',
-      title: 'Consult',
-      subtitle: 'Personalized Diagnosis',
-      description: 'Receive a 1-on-1 hair texture, porosity & skin analysis to customize products specifically to your face profile.',
-      icon: MessageSquare,
-      highlight: '100% Customized'
-    },
-    {
-      stepNumber: '03',
-      title: 'Style & Treat',
-      subtitle: 'Master Care in AC Comfort',
-      description: 'Relax in our air-conditioned lounge while certified specialists execute your precision cut, keratin therapy, or facial.',
-      icon: Scissors,
-      highlight: 'Sterile Tools'
-    },
-    {
-      stepNumber: '04',
-      title: 'Reveal',
-      subtitle: 'Flawless Glow & Advice',
-      description: 'Enjoy your mirror-shine transformation with customized home maintenance tips and long-lasting confidence.',
-      icon: Award,
-      highlight: 'Flawless Finish'
-    }
+    { stepNumber: '01', icon: CalendarCheck, ...t.howWeWork.steps[0] },
+    { stepNumber: '02', icon: MessageSquare, ...t.howWeWork.steps[1] },
+    { stepNumber: '03', icon: Scissors, ...t.howWeWork.steps[2] },
+    { stepNumber: '04', icon: Award, ...t.howWeWork.steps[3] }
   ];
 
   return (
@@ -55,14 +29,14 @@ export const HowWeWork: React.FC = () => {
           <div>
             <div className="font-sans text-xs uppercase tracking-widest text-[#9E6868] mb-3 flex items-center gap-2 font-bold">
               <span className="w-2 h-2 rounded-full bg-[#9E6868] animate-pulse" />
-              <span>Methodology & Process</span>
+              <span>{t.howWeWork.eyebrow}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-zinc-950 max-w-2xl leading-[1.1]">
-              The 4-Step Curated Journey
+              {t.howWeWork.heading}
             </h2>
           </div>
           <p className="text-sm text-zinc-600 max-w-md font-normal leading-relaxed">
-            Every session at Hair Spray is executed with precision, from texture diagnosis to the final mirror reveal.
+            {t.howWeWork.subtitle}
           </p>
         </motion.div>
 
@@ -132,7 +106,7 @@ export const HowWeWork: React.FC = () => {
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-zinc-900 text-white hover:bg-black text-xs font-sans uppercase tracking-wider font-semibold hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-md"
           >
             <CalendarCheck className="w-4 h-4" />
-            <span>Begin Your Transformation</span>
+            <span>{t.howWeWork.cta}</span>
           </motion.button>
         </motion.div>
       </div>

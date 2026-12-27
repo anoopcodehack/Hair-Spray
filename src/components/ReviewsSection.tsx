@@ -3,8 +3,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Star, CheckCircle2, ThumbsUp, Plus, X, ArrowUpRight } from 'lucide-react';
 import { REVIEWS_LIST, SALON_INFO, SERVICES_LIST } from '../data/salonData';
 import { ReviewItem } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 export const ReviewsSection: React.FC = () => {
+  const { t } = useLanguage();
   const [reviews, setReviews] = useState<ReviewItem[]>(REVIEWS_LIST);
   const [isWriteModalOpen, setIsWriteModalOpen] = useState(false);
   const [newRating, setNewRating] = useState(5);
@@ -96,14 +98,14 @@ export const ReviewsSection: React.FC = () => {
           <div>
             <div className="font-sans text-xs uppercase tracking-widest text-[#9E6868] mb-3 flex items-center gap-2 font-bold">
               <span className="w-2 h-2 rounded-full bg-[#9E6868] animate-pulse" />
-              <span>Client Perspectives</span>
+              <span>{t.reviews.eyebrow}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-zinc-950 max-w-2xl leading-[1.1]">
-              Verified Feedback & Salon Accolades
+              {t.reviews.heading}
             </h2>
           </div>
           <p className="text-sm text-zinc-600 max-w-md font-normal leading-relaxed">
-            Real guest feedback from over 5,000 satisfied clients across Mangalore, Kavoor, and surrounding coastal districts.
+            {t.reviews.subtitle}
           </p>
         </motion.div>
 
@@ -126,10 +128,10 @@ export const ReviewsSection: React.FC = () => {
               ))}
             </div>
             <p className="text-sm font-serif font-bold text-zinc-950">
-              Google Verified Rating
+              {t.reviews.verifiedRating}
             </p>
             <p className="text-xs font-sans text-zinc-500 mb-6 mt-1 font-medium">
-              Based on {SALON_INFO.reviewsCount} verified reviews
+              {t.reviews.basedOn} {SALON_INFO.reviewsCount}
             </p>
 
             <motion.button
@@ -140,7 +142,7 @@ export const ReviewsSection: React.FC = () => {
               className="w-full py-3.5 rounded-full bg-zinc-900 hover:bg-black text-white text-xs font-sans uppercase tracking-wider font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
             >
               <Plus className="w-4 h-4" />
-              <span>Write a Review</span>
+              <span>{t.reviews.writeReview}</span>
             </motion.button>
             <a
               href={SALON_INFO.justdialUrl}
@@ -149,7 +151,7 @@ export const ReviewsSection: React.FC = () => {
               className="w-full mt-2.5 py-3 rounded-full bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 hover:text-zinc-950 text-xs font-sans font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-2xs"
             >
               <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-              <span>Review on Google / Justdial</span>
+              <span>{t.reviews.reviewExternal}</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
             </a>
           </motion.div>
@@ -162,7 +164,7 @@ export const ReviewsSection: React.FC = () => {
             className="lg:col-span-8 p-8 rounded-[28px] bg-[#FAFAFA] border border-zinc-200 flex flex-col justify-center shadow-xs"
           >
             <h3 className="text-lg font-serif font-bold text-zinc-950 mb-6">
-              Distribution & Breakdown
+              {t.reviews.distribution}
             </h3>
             <div className="space-y-3.5">
               {ratingsBreakdown.map((row, idx) => (
@@ -243,9 +245,9 @@ export const ReviewsSection: React.FC = () => {
               </div>
 
               <div className="pt-4 mt-6 border-t border-zinc-100 flex items-center justify-between text-[11px] font-sans text-zinc-400">
-                <span>Verified Client</span>
+                <span>{t.reviews.verifiedClient}</span>
                 <span className="flex items-center gap-1 text-[#9E6868] font-bold">
-                  <ThumbsUp className="w-3 h-3" /> Recommended
+                  <ThumbsUp className="w-3 h-3" /> {t.reviews.recommended}
                 </span>
               </div>
             </motion.div>

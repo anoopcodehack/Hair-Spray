@@ -3,8 +3,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Play, Pause, ChevronLeft, ChevronRight, Check, ArrowUpRight, Camera, Star } from 'lucide-react';
 import { SALON_INFO, hair7, hair8, hair9, hair1, hair5 } from '../data/salonData';
 import { AnimatedCounter } from './MotionPrimitives';
+import { useLanguage } from '../context/LanguageContext';
 
 export const About: React.FC = () => {
+  const { t } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
@@ -62,36 +64,31 @@ export const About: React.FC = () => {
       target: 9,
       padZero: true,
       suffix: '+',
-      label: 'Years in Business',
-      desc: 'Established 2017 in Kavoor'
+      label: t.about.statYears,
+      desc: t.about.statYearsDesc
     },
     {
       target: 4.7,
       decimals: 1,
       hasStar: true,
-      label: 'Google Rating',
-      desc: 'Based on 301 verified reviews'
+      label: t.about.statRating,
+      desc: t.about.statRatingDesc
     },
     {
       target: 5000,
       suffix: '+',
-      label: 'Clients Served',
-      desc: 'Across Mangalore & Udupi'
+      label: t.about.statClients,
+      desc: t.about.statClientsDesc
     },
     {
       target: 100,
       suffix: '%',
-      label: 'Formaldehyde Free',
-      desc: 'Safe & certified formulations'
+      label: t.about.statSafe,
+      desc: t.about.statSafeDesc
     }
   ];
 
-  const highlights = [
-    'Formaldehyde-Free & Premium Imported Keratin & Cysteine Formulations',
-    'Dedicated Air Conditioned Comfort with Private Bridal & Skin Suites',
-    'Customized Scalp, Hair Texture, and Skin Consultation Before Every Service',
-    '100% Hospital-Grade Sanitized & Autoclaved Tools for Each Guest'
-  ];
+  const highlights = t.about.highlights;
 
   const active = studioSlides[currentSlide];
 
@@ -109,14 +106,14 @@ export const About: React.FC = () => {
           <div>
             <div className="font-sans text-xs uppercase tracking-widest text-[#9E6868] mb-3 flex items-center gap-2 font-bold">
               <span className="w-2 h-2 rounded-full bg-[#9E6868] animate-pulse" />
-              <span>Our Legacy & Philosophy</span>
+              <span>{t.about.eyebrow}</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-zinc-950 max-w-2xl leading-[1.1]">
-              Crafting Timeless Hair & Skin Artistry in Kavoor
+              {t.about.heading}
             </h2>
           </div>
           <p className="text-sm text-zinc-600 max-w-md font-normal leading-relaxed">
-            9 years of unwavering commitment to personalized styling, scientific bond repair therapy, and luxury unisex beauty care in Mangalore.
+            {t.about.subtitle}
           </p>
         </motion.div>
 
@@ -132,16 +129,16 @@ export const About: React.FC = () => {
           >
             <div>
               <span className="font-sans text-xs uppercase tracking-wider text-zinc-500 font-semibold block mb-4">
-                Since 2017 · Mangalore
+                {t.about.sinceTag}
               </span>
               <h3 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-950 mb-5 leading-snug">
-                The Hair Spray Standard
+                {t.about.storyTitle}
               </h3>
               <p className="text-sm sm:text-base text-zinc-600 leading-relaxed mb-4">
-                Located near Union Bank in the vibrant heart of Kavoor, Mangalore, <strong>Hair Spray Unisex Salon</strong> was founded with a singular purpose: to deliver salon-grade hair science and luxury skincare without compromise.
+                {t.about.storyP1}
               </p>
               <p className="text-sm sm:text-base text-zinc-600 leading-relaxed mb-8">
-                We specialize in tackling coastal humidity with advanced <strong>Keratin Cysteine</strong> and <strong>Cysteine Bond therapies</strong> that protect your natural hair fiber while creating mirror-like gloss and effortless daily movement.
+                {t.about.storyP2}
               </p>
             </div>
 
@@ -249,7 +246,7 @@ export const About: React.FC = () => {
             </div>
 
             <div className="mt-4 px-2 flex items-center justify-between text-xs text-zinc-600 font-sans font-medium">
-              <span>Interactive 5-Zone Studio Experience</span>
+              <span>{t.about.tourCaption}</span>
               <span className="text-[#9E6868] font-bold">Kavoor Junction, Mangalore</span>
             </div>
           </motion.div>

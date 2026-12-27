@@ -1,10 +1,12 @@
 import React from 'react';
 import { Calendar, Phone, MessageCircle, MapPin } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
+import { useLanguage } from '../context/LanguageContext';
 import { SALON_INFO } from '../data/salonData';
 
 export const MobileBookingBar: React.FC = () => {
   const { openBooking } = useBooking();
+  const { t } = useLanguage();
 
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     'Hair Spray Unisex Salon Near Union Bank Kavoor Airport Road Mangalore'
@@ -24,7 +26,7 @@ export const MobileBookingBar: React.FC = () => {
           aria-label="Call salon"
         >
           <Phone className="w-4 h-4 text-zinc-900 mb-0.5" />
-          <span className="text-[10px] font-sans font-semibold">Call</span>
+          <span className="text-[10px] font-sans font-semibold">{t.mobileBar.call}</span>
         </a>
 
         {/* WhatsApp Direct */}
@@ -37,7 +39,7 @@ export const MobileBookingBar: React.FC = () => {
           aria-label="Chat on WhatsApp"
         >
           <MessageCircle className="w-4 h-4 text-emerald-600 mb-0.5" />
-          <span className="text-[10px] font-sans font-semibold">WhatsApp</span>
+          <span className="text-[10px] font-sans font-semibold">{t.mobileBar.whatsapp}</span>
         </a>
 
         {/* Directions / Map */}
@@ -50,7 +52,7 @@ export const MobileBookingBar: React.FC = () => {
           aria-label="Get directions to Kavoor salon"
         >
           <MapPin className="w-4 h-4 text-[#9E6868] mb-0.5" />
-          <span className="text-[10px] font-sans font-semibold">Directions</span>
+          <span className="text-[10px] font-sans font-semibold">{t.mobileBar.directions}</span>
         </a>
 
         {/* Book Now (Primary CTA) */}
@@ -61,7 +63,7 @@ export const MobileBookingBar: React.FC = () => {
           aria-label="Open booking modal"
         >
           <Calendar className="w-4 h-4 text-zinc-200 mb-0.5" />
-          <span className="text-[10px] font-sans uppercase font-bold tracking-wider">Book Now</span>
+          <span className="text-[10px] font-sans uppercase font-bold tracking-wider">{t.mobileBar.bookNow}</span>
         </button>
       </div>
     </div>
