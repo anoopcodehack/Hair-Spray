@@ -30,34 +30,34 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer id="main-footer" className="relative z-10 pt-20 pb-28 sm:pb-16 px-4 sm:px-6 lg:px-10 bg-white text-zinc-900 border-t border-zinc-200">
+    <footer id="main-footer" className="relative z-10 pt-20 pb-28 sm:pb-16 px-4 sm:px-6 lg:px-10 bg-zinc-950 text-zinc-100 border-t border-zinc-800">
       <div className="max-w-[1400px] mx-auto">
         {/* Main 4-Column Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-zinc-200">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-zinc-800">
           {/* Col 1: Brand Info */}
           <div className="lg:col-span-4 flex flex-col items-start">
             <a href="#home" className="flex items-center gap-3 mb-5 group cursor-pointer">
               <SalonLogo size="md" />
               <div>
-                <span className="font-serif text-2xl font-bold tracking-tight text-zinc-950 block">
+                <span className="font-serif text-2xl font-bold tracking-tight text-white block">
                   Hair Spray
                 </span>
-                <p className="text-[10px] tracking-widest uppercase font-sans text-[#9E6868] font-bold">
+                <p className="text-[10px] tracking-widest uppercase font-sans text-[#D1A8A8] font-bold">
                   Unisex Salon & Academy · Kavoor
                 </p>
               </div>
             </a>
 
-            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-6 max-w-sm font-normal">
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6 max-w-sm font-normal">
               Kavoor’s flagship unisex salon for precision cuts, Keratin & Nanoplastia, bridal & groom packages, clinical O+3 facials, and grooming mastery since 2017.
             </p>
 
             <div className="flex items-center gap-2 font-sans text-xs">
-              <div className="px-3 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-700 flex items-center gap-1.5 font-medium">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#9E6868]" />
+              <div className="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-200 flex items-center gap-1.5 font-medium">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#D1A8A8]" />
                 <span>9 Years (Est. 2017)</span>
               </div>
-              <div className="px-3 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 font-semibold flex items-center gap-1.5">
+              <div className="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-100 font-semibold flex items-center gap-1.5">
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                 <span>4.7 (301 Reviews)</span>
               </div>
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
                 <li key={idx}>
                   <a
                     href={link.href}
-                    className="text-zinc-600 hover:text-zinc-950 font-medium transition-colors"
+                    className="text-zinc-400 hover:text-white font-medium transition-colors"
                   >
                     {link.label}
                   </a>
@@ -92,7 +92,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   onClick={() => openBooking(SERVICES_LIST[0])}
-                  className="text-zinc-600 hover:text-zinc-950 font-medium transition-colors text-left cursor-pointer"
+                  className="text-zinc-400 hover:text-white font-medium transition-colors text-left cursor-pointer"
                 >
                   Bridal Package
                 </button>
@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   onClick={() => openBooking(SERVICES_LIST[1])}
-                  className="text-zinc-600 hover:text-zinc-950 font-medium transition-colors text-left cursor-pointer"
+                  className="text-zinc-400 hover:text-white font-medium transition-colors text-left cursor-pointer"
                 >
                   Groom Package
                 </button>
@@ -108,7 +108,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   onClick={() => openBooking(SERVICES_LIST.find(s => s.id === 'keratin-treatment') || SERVICES_LIST[0])}
-                  className="text-zinc-600 hover:text-zinc-950 font-medium transition-colors text-left cursor-pointer"
+                  className="text-zinc-400 hover:text-white font-medium transition-colors text-left cursor-pointer"
                 >
                   Keratin Treatment
                 </button>
@@ -116,7 +116,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   onClick={() => openBooking(SERVICES_LIST.find(s => s.id === 'o3-facial') || SERVICES_LIST[0])}
-                  className="text-zinc-600 hover:text-zinc-950 font-medium transition-colors text-left cursor-pointer"
+                  className="text-zinc-400 hover:text-white font-medium transition-colors text-left cursor-pointer"
                 >
                   O+3 Clinical Facial
                 </button>
@@ -124,7 +124,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   onClick={() => openBooking(SERVICES_LIST.find(s => s.id === 'fish-spa') || SERVICES_LIST[0])}
-                  className="text-zinc-600 hover:text-zinc-950 font-medium transition-colors text-left cursor-pointer"
+                  className="text-zinc-400 hover:text-white font-medium transition-colors text-left cursor-pointer"
                 >
                   Garra Rufa Fish Spa
                 </button>
@@ -137,35 +137,35 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-sans uppercase tracking-widest text-zinc-500 mb-5 font-bold">
               Salon & Hours
             </h4>
-            <div className="space-y-3 text-xs text-zinc-600 font-sans">
+            <div className="space-y-3 text-xs text-zinc-400 font-sans">
               <p className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#9E6868] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#D1A8A8] shrink-0 mt-0.5" />
                 <span className="leading-relaxed">{SALON_INFO.address}</span>
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#9E6868] shrink-0" />
-                <a href={`tel:${SALON_INFO.phoneClean}`} className="text-zinc-950 font-bold hover:underline">
+                <Phone className="w-4 h-4 text-[#D1A8A8] shrink-0" />
+                <a href={`tel:${SALON_INFO.phoneClean}`} className="text-white font-bold hover:text-[#D1A8A8] hover:underline transition-colors">
                   {SALON_INFO.phone}
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <Instagram className="w-4 h-4 text-[#9E6868] shrink-0" />
+                <Instagram className="w-4 h-4 text-[#D1A8A8] shrink-0" />
                 <a
                   href={SALON_INFO.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-zinc-950 font-semibold hover:underline"
+                  className="text-white font-semibold hover:text-[#D1A8A8] hover:underline transition-colors"
                 >
                   {SALON_INFO.instagramHandle}
                 </a>
               </p>
-              <div className="pt-2 border-t border-zinc-100 mt-3">
-                <p className="font-bold text-zinc-800 mb-1">
+              <div className="pt-3 border-t border-zinc-800 mt-3">
+                <p className="font-bold text-zinc-200 mb-1">
                   Operating Hours:
                 </p>
-                <p className="text-zinc-500">Mon: 9:00am–8:00pm</p>
-                <p className="text-zinc-500">Tue: 10:00am–8:00pm</p>
-                <p className="text-zinc-500">Wed–Sun: 9:00am–8:00pm</p>
+                <p className="text-zinc-400">Mon: 9:00am–8:00pm</p>
+                <p className="text-zinc-400">Tue: 10:00am–8:00pm</p>
+                <p className="text-zinc-400">Wed–Sun: 9:00am–8:00pm</p>
               </div>
             </div>
           </div>
@@ -183,17 +183,17 @@ export const Footer: React.FC = () => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 window.dispatchEvent(new CustomEvent('replay-loader-intro'));
               }}
-              className="px-3 py-1.5 rounded-full border border-zinc-200 text-[11px] font-sans text-zinc-600 hover:text-zinc-950 hover:border-zinc-400 hover:bg-zinc-50 transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-full border border-zinc-700 text-[11px] font-sans text-zinc-300 hover:text-white hover:border-zinc-500 hover:bg-zinc-900 transition-all cursor-pointer flex items-center gap-1.5"
               title="Replay intro animation"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-zinc-500" />
+              <RotateCcw className="w-3.5 h-3.5 text-zinc-400" />
               <span>Replay Intro Animation</span>
             </button>
 
             <button
               onClick={scrollToTop}
               aria-label="Back to Top"
-              className="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-600 hover:text-zinc-950 hover:border-zinc-400 hover:bg-zinc-50 transition-all cursor-pointer"
+              className="w-8 h-8 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-white hover:border-zinc-500 hover:bg-zinc-900 transition-all cursor-pointer"
             >
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
