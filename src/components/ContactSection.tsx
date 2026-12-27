@@ -7,7 +7,8 @@ import {
   Clock,
   Instagram,
   Navigation,
-  Star
+  Star,
+  ArrowUpRight
 } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
 
@@ -157,40 +158,47 @@ export const ContactSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Action Buttons: WhatsApp + Call + Instagram */}
-              <div className="pt-8 mt-8 border-t border-zinc-100 flex flex-wrap gap-3 font-sans text-xs">
-                <motion.a
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
-                  href={`https://wa.me/${SALON_INFO.phoneClean}?text=${encodeURIComponent(SALON_INFO.whatsappMessage)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 min-w-[140px] py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Desk</span>
-                </motion.a>
+              {/* Action Buttons: WhatsApp + Call, and Instagram Below */}
+              <div className="pt-8 mt-8 border-t border-zinc-100 flex flex-col gap-3 font-sans text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <motion.a
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    href={`https://wa.me/${SALON_INFO.phoneClean}?text=${encodeURIComponent(SALON_INFO.whatsappMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>WhatsApp Desk</span>
+                  </motion.a>
+
+                  <motion.a
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    href={`tel:${SALON_INFO.phoneClean}`}
+                    className="w-full py-3.5 rounded-full bg-zinc-900 text-white hover:bg-black font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>Direct Call</span>
+                  </motion.a>
+                </div>
 
                 <motion.a
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
-                  href={`tel:${SALON_INFO.phoneClean}`}
-                  className="flex-1 min-w-[140px] py-3.5 rounded-full bg-zinc-900 text-white hover:bg-black font-semibold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>Direct Call</span>
-                </motion.a>
-
-                <motion.a
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   href={SALON_INFO.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3.5 rounded-full border border-zinc-300 text-zinc-700 hover:text-black hover:bg-zinc-100 transition-all cursor-pointer"
-                  aria-label="Instagram"
+                  className="w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-[#833AB4] via-[#C13584] to-[#E1306C] hover:brightness-105 text-white font-semibold flex items-center justify-center gap-2.5 shadow-xs transition-all cursor-pointer"
+                  aria-label="Follow Hair Spray Unisex Salon on Instagram"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Instagram className="w-4 h-4 shrink-0" />
+                  <span>Follow on Instagram</span>
+                  <span className="text-white/85 font-medium hidden sm:inline">
+                    · {SALON_INFO.instagramHandle}
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-white/90 shrink-0" />
                 </motion.a>
               </div>
             </div>

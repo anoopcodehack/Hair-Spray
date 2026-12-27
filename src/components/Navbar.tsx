@@ -93,20 +93,20 @@ export const Navbar: React.FC = () => {
             e.preventDefault();
             handleNavClick('#home');
           }}
-          className="flex items-center gap-3 group cursor-pointer"
+          className="flex items-center gap-2 sm:gap-3 group cursor-pointer min-w-0 shrink-0"
         >
           <SalonLogo size="md" />
-          <div className="flex flex-col">
+          <div className="flex flex-col min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-zinc-950">
+              <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-zinc-950 whitespace-nowrap">
                 Hair Spray
               </span>
-              <span className="text-[10px] font-sans px-1.5 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-stone-700 font-semibold tracking-wider uppercase">
+              <span className="hidden sm:inline-flex text-[10px] font-sans px-1.5 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-stone-700 font-semibold tracking-wider uppercase whitespace-nowrap">
                 Unisex
               </span>
             </div>
-            <span className="text-[11px] font-sans tracking-wide text-zinc-500 font-normal">
-              Kavoor, Mangalore · Est. 2017
+            <span className="text-[10px] sm:text-[11px] font-sans tracking-wide text-zinc-500 font-normal whitespace-nowrap truncate">
+              Kavoor, Mangalore <span className="hidden sm:inline">· Est. 2017</span>
             </span>
           </div>
         </a>
@@ -152,10 +152,10 @@ export const Navbar: React.FC = () => {
           <button
             id="nav-book-now-btn"
             onClick={() => openBooking()}
-            className="flex items-center gap-2 bg-zinc-900 text-white hover:bg-black px-4 sm:px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-xs"
+            className="flex items-center gap-1.5 sm:gap-2 bg-zinc-900 text-white hover:bg-black px-3 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-xs whitespace-nowrap shrink-0"
           >
             <span>Book Now</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-zinc-300" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-zinc-300 hidden sm:inline" />
           </button>
 
           {/* Mobile Hamburger Menu Toggle */}

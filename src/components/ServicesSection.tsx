@@ -141,15 +141,22 @@ export const ServicesSection: React.FC = () => {
               type="button"
               id="audience-filter-all"
               onClick={() => handleAudienceSelect('all')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-sans font-semibold transition-all cursor-pointer ${
+              className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-sans font-semibold transition-colors cursor-pointer ${
                 audience === 'all'
-                  ? 'bg-zinc-900 text-white shadow-xs'
+                  ? 'text-white'
                   : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
               }`}
             >
-              <Layers className="w-3.5 h-3.5" />
-              <span>All Services</span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+              {audience === 'all' && (
+                <motion.span
+                  layoutId="services-audience-pill"
+                  transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                  className="absolute inset-0 rounded-xl bg-zinc-900 shadow-xs"
+                />
+              )}
+              <Layers className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">All Services</span>
+              <span className={`relative z-10 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 audience === 'all' ? 'bg-white/20 text-white' : 'bg-zinc-100 text-zinc-600'
               }`}>
                 {SERVICES_LIST.length}
@@ -160,15 +167,22 @@ export const ServicesSection: React.FC = () => {
               type="button"
               id="audience-filter-women"
               onClick={() => handleAudienceSelect('women')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-sans font-semibold transition-all cursor-pointer ${
+              className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-sans font-semibold transition-colors cursor-pointer ${
                 audience === 'women'
-                  ? 'bg-zinc-900 text-white shadow-xs'
+                  ? 'text-white'
                   : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
               }`}
             >
-              <User className="w-3.5 h-3.5" />
-              <span>Women & Girls</span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+              {audience === 'women' && (
+                <motion.span
+                  layoutId="services-audience-pill"
+                  transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                  className="absolute inset-0 rounded-xl bg-zinc-900 shadow-xs"
+                />
+              )}
+              <User className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">Women & Girls</span>
+              <span className={`relative z-10 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 audience === 'women' ? 'bg-white/20 text-white' : 'bg-zinc-100 text-zinc-600'
               }`}>
                 {womenCount}
@@ -179,15 +193,22 @@ export const ServicesSection: React.FC = () => {
               type="button"
               id="audience-filter-men"
               onClick={() => handleAudienceSelect('men')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-sans font-semibold transition-all cursor-pointer ${
+              className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-sans font-semibold transition-colors cursor-pointer ${
                 audience === 'men'
-                  ? 'bg-zinc-900 text-white shadow-xs'
+                  ? 'text-white'
                   : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
               }`}
             >
-              <Scissors className="w-3.5 h-3.5" />
-              <span>Men & Boys</span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+              {audience === 'men' && (
+                <motion.span
+                  layoutId="services-audience-pill"
+                  transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                  className="absolute inset-0 rounded-xl bg-zinc-900 shadow-xs"
+                />
+              )}
+              <Scissors className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">Men & Boys</span>
+              <span className={`relative z-10 text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 audience === 'men' ? 'bg-white/20 text-white' : 'bg-zinc-100 text-zinc-600'
               }`}>
                 {menCount}
@@ -200,7 +221,7 @@ export const ServicesSection: React.FC = () => {
             <span>
               {audience === 'women' && 'Showing all treatments tailored for Women & Girls'}
               {audience === 'men' && 'Showing all treatments tailored for Men & Boys'}
-              {audience === 'all' && 'Complete Unisex Salon Catalog (89 Services)'}
+              {audience === 'all' && `Complete Unisex Salon Catalog (${SERVICES_LIST.length} Services)`}
             </span>
           </div>
         </motion.div>
@@ -216,14 +237,21 @@ export const ServicesSection: React.FC = () => {
                   key={cat.label}
                   id={`service-cat-${cat.label.toLowerCase().replace(/\s+/g, '-')}`}
                   onClick={() => handleCategorySelect(cat.label)}
-                  className={`px-4 py-2 rounded-full text-xs font-sans font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  className={`relative px-4 py-2 rounded-full text-xs font-sans font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                     isActive
-                      ? 'bg-zinc-900 text-white font-semibold shadow-xs'
+                      ? 'text-white font-semibold'
                       : 'border border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 hover:bg-zinc-50 shadow-2xs'
                   }`}
                 >
-                  <span>{cat.label}</span>
-                  <span className={`ml-2 text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
+                  {isActive && (
+                    <motion.span
+                      layoutId="services-category-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-zinc-900 shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{cat.label}</span>
+                  <span className={`relative z-10 ml-2 text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
                     isActive ? 'bg-white/20 text-white' : 'bg-zinc-100 text-zinc-600'
                   }`}>
                     {cat.count}

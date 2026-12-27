@@ -124,6 +124,27 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Smooth Infinite Editorial Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
 /* Minimalist Professional Dev Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;

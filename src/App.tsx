@@ -17,9 +17,30 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 import { MobileBookingBar } from './components/MobileBookingBar';
+import { ScrollProgressBar } from './components/MotionPrimitives';
+import { HighlightsMarquee } from './components/HighlightsMarquee';
+import { InstagramStrip } from './components/InstagramStrip';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+
+const INTRO_SESSION_KEY = 'hs_intro_seen_v1';
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(INTRO_SESSION_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleLoaderComplete = () => {
+    try {
+      sessionStorage.setItem(INTRO_SESSION_KEY, '1');
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+    setIsLoading(false);
+  };
 
   useEffect(() => {
     // Professional smooth scrolling setup (Lenis)
@@ -54,10 +75,13 @@ export default function App() {
   return (
     <ThemeProvider>
       <BookingProvider>
-        {/* Page Load Sequence Animation (Skippable) */}
+        {/* Page Load Sequence Animation (Skippable, once per session) */}
         {isLoading && (
-          <LoaderSequence onComplete={() => setIsLoading(false)} />
+          <LoaderSequence onComplete={handleLoaderComplete} />
         )}
+
+        {/* Top Scroll Progress Bar */}
+        <ScrollProgressBar />
 
         <div className="relative min-h-screen bg-[#FAFAFA] text-zinc-900 selection:bg-zinc-900 selection:text-white transition-colors duration-300 overflow-x-hidden">
           {/* Sticky Frosted Glass Navigation Bar */}
@@ -67,6 +91,9 @@ export default function App() {
           <main className="relative">
             {/* A. Hero Section */}
             <Hero />
+
+            {/* Infinite Salon Highlights Marquee */}
+            <HighlightsMarquee />
 
             {/* B. About Section */}
             <About />
@@ -89,6 +116,9 @@ export default function App() {
             {/* I. Gallery & Lightbox */}
             <GallerySection />
 
+            {/* Instagram Showcase Strip */}
+            <InstagramStrip />
+
             {/* J. FAQ Section */}
             <FAQSection />
 
@@ -101,6 +131,9 @@ export default function App() {
 
           {/* Interactive Booking Modal (Triggered across all sections) */}
           <BookingModal />
+
+          {/* Desktop Floating WhatsApp Quick-Chat Button */}
+          <FloatingWhatsApp />
 
           {/* Mobile Sticky Booking Bar */}
           <MobileBookingBar />

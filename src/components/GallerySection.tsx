@@ -327,6 +327,7 @@ export const GallerySection: React.FC = () => {
                 {/* Close Button */}
                 <button
                   onClick={() => setSelectedImageIndex(null)}
+                  aria-label="Close gallery preview"
                   className="absolute top-5 right-5 z-30 p-2.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer border border-zinc-200"
                 >
                   <X className="w-5 h-5" />
@@ -346,6 +347,7 @@ export const GallerySection: React.FC = () => {
                   {/* Navigation buttons */}
                   <button
                     onClick={handlePrev}
+                    aria-label="Previous photo"
                     className="absolute left-3 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-6 h-6" />
@@ -353,6 +355,7 @@ export const GallerySection: React.FC = () => {
 
                   <button
                     onClick={handleNext}
+                    aria-label="Next photo"
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-6 h-6" />

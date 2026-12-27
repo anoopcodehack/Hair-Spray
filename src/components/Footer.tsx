@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MapPin, ArrowUp, ShieldCheck, Star, RotateCcw } from 'lucide-react';
+import { Phone, MapPin, ArrowUp, ShieldCheck, Star, RotateCcw, Instagram } from 'lucide-react';
 import { SALON_INFO, SERVICES_LIST } from '../data/salonData';
 import { useBooking } from '../context/BookingContext';
 import { SalonLogo } from './SalonLogo';
@@ -146,6 +146,17 @@ export const Footer: React.FC = () => {
                 <Phone className="w-4 h-4 text-[#9E6868] shrink-0" />
                 <a href={`tel:${SALON_INFO.phoneClean}`} className="text-zinc-950 font-bold hover:underline">
                   {SALON_INFO.phone}
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <Instagram className="w-4 h-4 text-[#9E6868] shrink-0" />
+                <a
+                  href={SALON_INFO.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-zinc-950 font-semibold hover:underline"
+                >
+                  {SALON_INFO.instagramHandle}
                 </a>
               </p>
               <div className="pt-2 border-t border-zinc-100 mt-3">

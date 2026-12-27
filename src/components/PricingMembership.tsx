@@ -5,6 +5,7 @@ import { MEMBERSHIP_PLANS, SERVICES_LIST, SALON_COMBOS, SALON_INFO } from '../da
 import { ServiceCategory } from '../types';
 import { useBooking } from '../context/BookingContext';
 import { AudienceFilter, isServiceForAudience, getAudienceBadge } from '../utils/serviceAudience';
+import { TiltCard } from './MotionPrimitives';
 
 const INITIAL_SINGLE_ITEMS = 6;
 const BATCH_SIZE = 6;
@@ -95,39 +96,36 @@ export const PricingMembership: React.FC = () => {
         {/* Toggle Tabs */}
         <div className="flex justify-center mb-14">
           <div className="inline-flex p-1 rounded-full bg-zinc-200/70 border border-zinc-300 shadow-inner">
-            <button
-              id="pricing-tab-combos"
-              onClick={() => setActiveTab('combos')}
-              className={`px-4 sm:px-6 py-2.5 rounded-full text-xs font-sans font-medium transition-all duration-200 cursor-pointer ${
-                activeTab === 'combos'
-                  ? 'bg-white text-zinc-950 font-semibold shadow-xs scale-102'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
-            >
-              Trending Combos
-            </button>
-            <button
-              id="pricing-tab-membership"
-              onClick={() => setActiveTab('membership')}
-              className={`px-4 sm:px-6 py-2.5 rounded-full text-xs font-sans font-medium transition-all duration-200 cursor-pointer ${
-                activeTab === 'membership'
-                  ? 'bg-white text-zinc-950 font-semibold shadow-xs scale-102'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
-            >
-              VIP Membership Plans
-            </button>
-            <button
-              id="pricing-tab-single"
-              onClick={() => setActiveTab('single')}
-              className={`px-4 sm:px-6 py-2.5 rounded-full text-xs font-sans font-medium transition-all duration-200 cursor-pointer ${
-                activeTab === 'single'
-                  ? 'bg-white text-zinc-950 font-semibold shadow-xs scale-102'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
-            >
-              Individual Services Menu
-            </button>
+            {(
+              [
+                { id: 'combos', label: 'Trending Combos' },
+                { id: 'membership', label: 'VIP Membership Plans' },
+                { id: 'single', label: 'Individual Services Menu' }
+              ] as const
+            ).map((tab) => {
+              const isSelected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  id={`pricing-tab-${tab.id}`}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative px-4 sm:px-6 py-2.5 rounded-full text-xs font-sans font-medium transition-colors duration-200 cursor-pointer ${
+                    isSelected
+                      ? 'text-zinc-950 font-semibold'
+                      : 'text-zinc-600 hover:text-zinc-900'
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="pricing-main-tab"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-white shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -142,14 +140,17 @@ export const PricingMembership: React.FC = () => {
                   initial={{ opacity: 0, y: 30, scale: 0.98 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: false, amount: 0.2 }}
-                  whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className={`rounded-[28px] p-6 sm:p-8 flex flex-col justify-between relative transition-all duration-300 bg-white border ${
-                    isPopular
-                      ? 'border-zinc-900 shadow-xl'
-                      : 'border-zinc-200 hover:border-zinc-400 shadow-xs hover:shadow-lg'
-                  }`}
+                  className="h-full"
                 >
+                  <TiltCard
+                    maxTilt={3.5}
+                    className={`rounded-[28px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 bg-white border ${
+                      isPopular
+                        ? 'border-zinc-900 shadow-xl'
+                        : 'border-zinc-200 hover:border-zinc-400 shadow-xs hover:shadow-lg'
+                    }`}
+                  >
                   <div>
                     {/* Top Badges */}
                     <div className="flex items-center justify-between gap-2 mb-4 font-sans">
@@ -236,6 +237,7 @@ export const PricingMembership: React.FC = () => {
                       <span className="hidden sm:inline">WhatsApp</span>
                     </a>
                   </div>
+                  </TiltCard>
                 </motion.div>
               );
             })}
@@ -253,14 +255,17 @@ export const PricingMembership: React.FC = () => {
                   initial={{ opacity: 0, y: 35, scale: 0.97 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: false, amount: 0.2 }}
-                  whileHover={{ y: -8, scale: 1.01, transition: { duration: 0.25, ease: 'easeOut' } }}
                   transition={{ duration: 0.45, delay: idx * 0.1 }}
-                  className={`rounded-[28px] p-8 sm:p-10 flex flex-col justify-between relative transition-all duration-300 ${
-                    isPopular
-                      ? 'bg-white border-2 border-zinc-900 shadow-xl hover:shadow-2xl lg:-translate-y-2'
-                      : 'bg-white border border-zinc-200 hover:border-zinc-400 shadow-xs hover:shadow-xl'
-                  }`}
+                  className={`h-full ${isPopular ? 'lg:-translate-y-2' : ''}`}
                 >
+                  <TiltCard
+                    maxTilt={4.5}
+                    className={`rounded-[28px] p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 ${
+                      isPopular
+                        ? 'bg-white border-2 border-zinc-900 shadow-xl hover:shadow-2xl'
+                        : 'bg-white border border-zinc-200 hover:border-zinc-400 shadow-xs hover:shadow-xl'
+                    }`}
+                  >
                   {/* Popular Ribbon */}
                   {isPopular && (
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-zinc-900 text-white text-[11px] font-sans font-semibold shadow-md flex items-center gap-1.5 animate-bounce-subtle">
@@ -333,6 +338,7 @@ export const PricingMembership: React.FC = () => {
                     <span>Join {plan.name}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </motion.button>
+                  </TiltCard>
                 </motion.div>
               );
             })}

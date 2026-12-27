@@ -4,6 +4,7 @@ import { Calendar, ArrowUpRight, UserCheck } from 'lucide-react';
 import { STYLISTS_LIST } from '../data/salonData';
 import { useBooking } from '../context/BookingContext';
 import { Stylist } from '../types';
+import { TiltCard } from './MotionPrimitives';
 
 export const Stylists: React.FC = () => {
   const { openBooking } = useBooking();
@@ -51,10 +52,10 @@ export const Stylists: React.FC = () => {
               initial={{ opacity: 0, y: 35, scale: 0.98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: false, amount: 0.15 }}
-              whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
               transition={{ duration: 0.45, delay: (idx % 6) * 0.08 }}
-              className="group relative flex flex-col overflow-hidden rounded-[24px] border border-zinc-200 bg-white shadow-xs transition-all duration-300 hover:border-zinc-400 hover:shadow-xl"
+              className="h-full"
             >
+              <TiltCard maxTilt={4} className="group flex flex-col overflow-hidden rounded-[24px] border border-zinc-200 bg-white shadow-xs transition-all duration-300 hover:border-zinc-400 hover:shadow-xl">
               {/* Stylist Portrait */}
               <div className="relative aspect-[4/4.5] overflow-hidden bg-zinc-100">
                 <img
@@ -108,6 +109,7 @@ export const Stylists: React.FC = () => {
                   </motion.button>
                 </div>
               </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

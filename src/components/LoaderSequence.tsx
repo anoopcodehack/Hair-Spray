@@ -16,7 +16,7 @@ export const LoaderSequence: React.FC<LoaderSequenceProps> = ({ onComplete }) =>
   const word2 = ['S', 'p', 'r', 'a', 'y'];
 
   useEffect(() => {
-    // Progress counter
+    // Progress counter (~1.4s smooth fill)
     const progressTimer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
@@ -25,16 +25,16 @@ export const LoaderSequence: React.FC<LoaderSequenceProps> = ({ onComplete }) =>
         }
         return prev + 2;
       });
-    }, 45);
+    }, 28);
 
-    // Fade out sequence after animation completes
+    // Fade out sequence after animation completes (~2.1s total)
     const dissolveTimer = setTimeout(() => {
       setIsDissolving(true);
-    }, 2900);
+    }, 1700);
 
     const completeTimer = setTimeout(() => {
       onComplete();
-    }, 3400);
+    }, 2150);
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {

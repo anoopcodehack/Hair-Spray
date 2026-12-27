@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { motion } from 'motion/react';
+import React, { useMemo, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight, MapPin, Calendar, Star, Phone, Instagram, MessageCircle, Scissors } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
 import { SALON_INFO, hair1, getSalonCurrentStatus } from '../data/salonData';
@@ -7,9 +7,18 @@ import { SALON_INFO, hair1, getSalonCurrentStatus } from '../data/salonData';
 export const Hero: React.FC = () => {
   const { openBooking } = useBooking();
   const liveStatus = useMemo(() => getSalonCurrentStatus(), []);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start']
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [0, -28]);
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       className="relative min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-20 px-3 sm:px-6 lg:px-10 bg-[#FAFAFA] text-zinc-900 architectural-grid overflow-hidden flex flex-col justify-between"
     >
@@ -104,13 +113,15 @@ export const Hero: React.FC = () => {
           {/* Authentic Salon Photography Layer (Real Salon Interior & Styling Stations) */}
           <div className="absolute inset-0 z-0 flex items-center justify-end pointer-events-none overflow-hidden">
             <div className="relative w-full lg:w-3/5 h-full flex items-center justify-end">
-              <img
+              <motion.img
+                style={{ y: bgY, scale: bgScale }}
                 src={hair1}
                 alt="Hair Spray Unisex Salon Panorama & Interior - Kavoor Mangalore"
-                className="w-full h-full object-cover object-center filter contrast-[1.04] brightness-95 opacity-80 sm:opacity-85 transition-opacity"
+                className="w-full h-full object-cover object-center filter contrast-[1.04] brightness-95 opacity-75 sm:opacity-80 transition-opacity will-change-transform"
               />
-              {/* Soft progressive gradient ensuring left text stays pristine and readable */}
-              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent pointer-events-none" />
+              {/* Soft progressive gradients ensuring both left and right headlines stay crisp and legible */}
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25 pointer-events-none" />
+              <div className="hidden lg:block absolute inset-y-0 right-0 w-3/5 bg-gradient-to-l from-white/90 via-white/55 to-transparent pointer-events-none" />
               <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white to-transparent pointer-events-none" />
               <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/90 to-transparent pointer-events-none" />
             </div>
@@ -215,6 +226,7 @@ export const Hero: React.FC = () => {
 
             {/* Right Floating Frosted Glass Card */}
             <motion.div
+              style={{ y: cardY }}
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               whileHover={{ y: -6, scale: 1.01 }}

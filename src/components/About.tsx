@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Play, Pause, ChevronLeft, ChevronRight, Check, ArrowUpRight, Camera, Star } from 'lucide-react';
 import { SALON_INFO, hair7, hair8, hair9, hair1, hair5 } from '../data/salonData';
+import { AnimatedCounter } from './MotionPrimitives';
 
 export const About: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -58,23 +59,28 @@ export const About: React.FC = () => {
 
   const stats = [
     {
-      num: '09+',
+      target: 9,
+      padZero: true,
+      suffix: '+',
       label: 'Years in Business',
       desc: 'Established 2017 in Kavoor'
     },
     {
-      num: '4.7',
+      target: 4.7,
+      decimals: 1,
       hasStar: true,
       label: 'Google Rating',
       desc: 'Based on 301 verified reviews'
     },
     {
-      num: '5,000+',
+      target: 5000,
+      suffix: '+',
       label: 'Clients Served',
       desc: 'Across Mangalore & Udupi'
     },
     {
-      num: '100%',
+      target: 100,
+      suffix: '%',
       label: 'Formaldehyde Free',
       desc: 'Safe & certified formulations'
     }
@@ -267,7 +273,12 @@ export const About: React.FC = () => {
               <span className="font-sans text-xs text-stone-400 mb-3 font-bold group-hover:text-[#9E6868] transition-colors">0{idx + 1}</span>
               <div>
                 <span className="text-3xl sm:text-4xl font-serif font-bold text-zinc-950 flex items-center gap-1 mb-1 group-hover:scale-105 origin-left transition-transform duration-300">
-                  <span>{stat.num}</span>
+                  <AnimatedCounter
+                    target={stat.target}
+                    decimals={stat.decimals}
+                    padZero={stat.padZero}
+                    suffix={stat.suffix}
+                  />
                   {stat.hasStar && <Star className="w-6 h-6 fill-amber-400 text-amber-400 inline" />}
                 </span>
                 <span className="text-xs sm:text-sm font-semibold text-zinc-800 block">
