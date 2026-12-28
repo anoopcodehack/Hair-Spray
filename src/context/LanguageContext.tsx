@@ -159,6 +159,7 @@ export interface TranslationDict {
   };
   instagram: {
     heading: string;
+    hint: string;
     followPrefix: string;
   };
   faq: {
@@ -428,6 +429,7 @@ const TRANSLATIONS: Record<Language, TranslationDict> = {
     },
     instagram: {
       heading: 'Latest Looks & Studio Reels on Instagram',
+      hint: 'Tap any reel to expand & watch with sound — orbit resumes automatically when it finishes.',
       followPrefix: 'Follow'
     },
     faq: {
@@ -699,6 +701,7 @@ const TRANSLATIONS: Record<Language, TranslationDict> = {
     },
     instagram: {
       heading: 'ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್‌ನಲ್ಲಿ ನಮ್ಮ ಹೊಸ ಲುಕ್‌ಗಳು ಮತ್ತು ರೀಲ್ಸ್',
+      hint: 'ಯಾವುದೇ ರೀಲ್ ಅನ್ನು ದೊಡ್ಡದಾಗಿ ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ — ಮುಗಿದ ನಂತರ ಮತ್ತೆ ತಿರುಗುತ್ತದೆ.',
       followPrefix: 'ಫಾಲೋ ಮಾಡಿ'
     },
     faq: {
@@ -997,6 +1000,7 @@ const TRANSLATIONS: Record<Language, TranslationDict> = {
     },
     instagram: {
       heading: 'इंस्टाग्राम पर नए लुक और स्टूडियो रील्स',
+      hint: 'किसी भी रील को बड़ा करके आवाज़ के साथ देखने के लिए टैप करें — खत्म होने पर फिर घूमने लगेगा।',
       followPrefix: 'फॉलो करें'
     },
     faq: {

@@ -100,6 +100,9 @@ export default function App() {
             {/* B. About Section */}
             <About />
 
+            {/* Instagram Reels Circular Orbit Showcase */}
+            <InstagramStrip />
+
             {/* C. Services Section */}
             <ServicesSection />
 
@@ -117,9 +120,6 @@ export default function App() {
 
             {/* I. Gallery & Lightbox */}
             <GallerySection />
-
-            {/* Instagram Showcase Strip */}
-            <InstagramStrip />
 
             {/* J. FAQ Section */}
             <FAQSection />
