@@ -1,28 +1,47 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Star, CheckCircle2, ThumbsUp, Plus, X, ArrowUpRight } from 'lucide-react';
+import { Star, CheckCircle2, ThumbsUp, Plus, X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { REVIEWS_LIST, SALON_INFO, SERVICES_LIST } from '../data/salonData';
 import { ReviewItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 
+const REVIEWS_STORAGE_KEY = 'hs_user_reviews_v1';
+
 export const ReviewsSection: React.FC = () => {
   const { t } = useLanguage();
-  const [reviews, setReviews] = useState<ReviewItem[]>(REVIEWS_LIST);
+  const [reviews, setReviews] = useState<ReviewItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(REVIEWS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as ReviewItem[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return [...parsed, ...REVIEWS_LIST];
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return REVIEWS_LIST;
+  });
   const [isWriteModalOpen, setIsWriteModalOpen] = useState(false);
   const [newRating, setNewRating] = useState(5);
   const [hoverRating, setHoverRating] = useState<number | null>(null);
   const [newName, setNewName] = useState('');
-  const [newService, setNewService] = useState('Keratin Treatment (L\'Oreal / Matrix)');
+  const [newService, setNewService] = useState(SERVICES_LIST[0]?.name || 'Bridal Package');
   const [newComment, setNewComment] = useState('');
   const [submittedMessage, setSubmittedMessage] = useState(false);
+  const [reviewWaUrl, setReviewWaUrl] = useState('');
 
   // Close modal and reset form
   const handleCloseModal = () => {
     setIsWriteModalOpen(false);
+    setSubmittedMessage(false);
+    setReviewWaUrl('');
     setNewName('');
     setNewComment('');
     setNewRating(5);
     setHoverRating(null);
+    setNewService(SERVICES_LIST[0]?.name || 'Bridal Package');
   };
 
   // Close on Escape key press
@@ -57,16 +76,19 @@ export const ReviewsSection: React.FC = () => {
     e.preventDefault();
     if (!newName.trim() || !newComment.trim()) return;
 
+    const cleanName = newName.trim();
+    const cleanComment = newComment.trim();
+
     const userReview: ReviewItem = {
       id: `rev-${Date.now()}`,
-      name: newName,
+      name: cleanName,
       rating: newRating,
       date: 'Just now',
       service: newService,
       treatmentTag: newService.split(' ')[0],
-      comment: newComment,
-      verified: true,
-      avatar: newName
+      comment: cleanComment,
+      verified: false,
+      avatar: cleanName
         .split(' ')
         .map((n) => n[0])
         .join('')
@@ -74,14 +96,39 @@ export const ReviewsSection: React.FC = () => {
         .slice(0, 2),
     };
 
-    setReviews([userReview, ...reviews]);
+    const nextReviews = [userReview, ...reviews];
+    setReviews(nextReviews);
+
+    // Save locally so the reviewer still sees it after refreshing
+    try {
+      const existingRaw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+      const existing = existingRaw ? (JSON.parse(existingRaw) as ReviewItem[]) : [];
+      localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify([userReview, ...existing]));
+    } catch {
+      // ignore storage errors
+    }
+
+    // Build formatted WhatsApp review payload for salon owner
+    const starsStr = '★'.repeat(newRating) + '☆'.repeat(5 - newRating);
+    const waText = `*Hair Spray Unisex Salon — Client Review* ${starsStr}
+
+👤 *Name:* ${cleanName}
+⭐ *Rating:* ${newRating} / 5
+💇 *Service:* ${newService}
+💬 *Review:* "${cleanComment}"
+
+_Submitted via Hair Spray Salon website._`;
+
+    const waUrl = `https://wa.me/${SALON_INFO.phoneClean}?text=${encodeURIComponent(waText)}`;
+    setReviewWaUrl(waUrl);
+
+    try {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    } catch {
+      // popup blocked fallback button is shown in confirmation view
+    }
+
     setSubmittedMessage(true);
-    setTimeout(() => {
-      setSubmittedMessage(false);
-      setIsWriteModalOpen(false);
-      setNewName('');
-      setNewComment('');
-    }, 1200);
   };
 
   return (
@@ -245,7 +292,7 @@ export const ReviewsSection: React.FC = () => {
               </div>
 
               <div className="pt-4 mt-6 border-t border-zinc-100 flex items-center justify-between text-[11px] font-sans text-zinc-400">
-                <span>{t.reviews.verifiedClient}</span>
+                <span>{review.verified ? t.reviews.verifiedClient : 'Sent via WhatsApp'}</span>
                 <span className="flex items-center gap-1 text-[#9E6868] font-bold">
                   <ThumbsUp className="w-3 h-3" /> {t.reviews.recommended}
                 </span>
@@ -292,14 +339,45 @@ export const ReviewsSection: React.FC = () => {
                 </p>
 
                 {submittedMessage ? (
-                  <div className="py-12 text-center flex flex-col items-center">
-                    <CheckCircle2 className="w-14 h-14 text-[#9E6868] mb-3 animate-bounce" />
+                  <div className="py-8 text-center flex flex-col items-center">
+                    <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
+                      <CheckCircle2 className="w-9 h-9" />
+                    </div>
                     <h4 className="text-xl font-serif font-bold text-zinc-950">
-                      Thank You For Your Review!
+                      Review Prepared for WhatsApp!
                     </h4>
-                    <p className="text-xs text-zinc-500 mt-1 font-sans font-medium">
-                      Your feedback has been published.
+                    <p className="text-xs text-zinc-500 mt-1.5 mb-6 max-w-sm font-sans leading-relaxed">
+                      Send the pre-filled message on WhatsApp so our salon team receives your feedback directly. It’s also saved here on your device.
                     </p>
+
+                    <div className="flex flex-col sm:flex-row gap-2.5 w-full font-sans text-xs">
+                      <a
+                        href={reviewWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 py-3 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        <span>Open WhatsApp Chat</span>
+                      </a>
+                      <a
+                        href={SALON_INFO.justdialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 py-3 px-4 rounded-full border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-900 font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                        <span>Post on Justdial</span>
+                      </a>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleCloseModal}
+                      className="mt-4 text-xs text-zinc-500 hover:text-zinc-900 underline font-sans cursor-pointer"
+                    >
+                      Done & Close
+                    </button>
                   </div>
                 ) : (
                   <form onSubmit={handleAddReview} className="space-y-4">
@@ -397,9 +475,10 @@ export const ReviewsSection: React.FC = () => {
                       <button
                         type="submit"
                         id="submit-review-btn"
-                        className="flex-1 py-3 rounded-full bg-zinc-900 text-white hover:bg-black font-sans uppercase tracking-wider font-semibold text-xs transition-all hover:scale-105 active:scale-95 cursor-pointer text-center shadow-md"
+                        className="flex-1 py-3 px-4 rounded-full bg-emerald-600 text-white hover:bg-emerald-700 font-sans uppercase tracking-wider font-semibold text-xs transition-all hover:scale-105 active:scale-95 cursor-pointer text-center shadow-md flex items-center justify-center gap-1.5"
                       >
-                        Post Review
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>Send via WhatsApp</span>
                       </button>
                     </div>
                   </form>
